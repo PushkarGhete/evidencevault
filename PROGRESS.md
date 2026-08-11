@@ -286,6 +286,8 @@ Also confirmed clean: no leftover `console.log`/`TODO`/`debugger` statements any
   - A couple of test/demo Viewer accounts were created during testing (e.g. `test.investigator@evidencevault.local`) — harmless, can be ignored or cleaned up later
 - **Security note carried over**: the Atlas DB password was shared in plaintext in chat during setup. Recommend rotating it in Atlas (Database Access → Edit User) when convenient.
 - Note: background dev server processes may or may not still be running depending on whether the machine/IDE was restarted — if `localhost:5000` or `:5173` aren't responding, just restart them (see commands below).
+- **RSA keys are NOT backed up anywhere** (`backend/keys/private.enc` + `public.pem`, correctly gitignored). They exist only on this machine. `keyService.js` auto-generates a fresh pair if missing — but if that ever happens on this machine (deleted folder, disk wipe, etc.) **every previously uploaded evidence file becomes permanently undecryptable**, since each file's AES data key was wrapped with the old RSA public key. If this project ever needs to move machines or deploy, back up `backend/keys/` out-of-band (e.g. a password manager or secrets vault) rather than relying on git.
+- **Git upload (this session)**: pushed the initial commit to `https://github.com/PushkarGhete/evidencevault`. Caught 3 issues pre-push, all fixed: (1) `backend/keys/private.enc` wasn't actually matched by the old `*.pem`/`*.key` ignore patterns — added `backend/keys/*.enc`; (2) `backend/storage/.gitkeep` and `backend/reports/.gitkeep` were being silently excluded despite negation rules (classic gitignore gotcha: `!file` can't re-include a file whose parent dir is excluded via a trailing-slash pattern) — switched to `dir/*` + negation; (3) the real seeded admin password (`ChangeMe#2026`) was in plaintext in this very file — redacted. **Still recommend rotating both the admin password and the Atlas DB password** since they were both shared in plaintext chat earlier, independent of git.
 
 ### To resume local development
 ```powershell
@@ -324,7 +326,8 @@ Per the original 24-phase plan in `PROJECT_AUDIT.md`, still outstanding:
 - **Every evidence-related endpoint** checks: authenticated → active account → role → permission → case access → evidence access (IDOR prevention) — implemented since Phase 8–10 and consistently reused since (Custody, Search, Analytics all layer on the same `getCaseScopeFilter`/`assertCaseAccess` helpers from `caseService.js`).
 - **No hardcoded dashboard/analytics numbers** — every dashboard/analytics endpoint (Security since Phase 15, the 4 built in Phase 18) is real MongoDB aggregation, no exceptions.
 - **`.env` values with special characters must be quoted** (see bug #1 above).
-- Only commit to git when the user explicitly asks — nothing has been committed yet (repo is initialized but no commits made).
+- Only commit to git when the user explicitly asks.
+- **Repo is now pushed to GitHub**: `https://github.com/PushkarGhete/evidencevault` (initial commit `b5df196`, master branch). Before pushing, three `.gitignore`/secret issues were found and fixed — see "Git Upload" note in Section 4 below. Keep being careful: re-check `git diff --cached` for real secrets/passwords before every future commit, not just file paths.
 
 ## 7. Recommended Immediate Next Step
 
