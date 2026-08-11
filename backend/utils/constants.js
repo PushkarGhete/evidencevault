@@ -1,0 +1,207 @@
+// Single source of truth for roles, permissions, and enumerations used across
+// models, middleware, and controllers. Keeping these centralized prevents
+// drift between the authorization layer and the schema layer.
+
+export const ROLES = Object.freeze({
+  SUPER_ADMIN: 'Super Admin',
+  ORG_ADMIN: 'Organization Admin',
+  INVESTIGATOR: 'Investigator',
+  EVIDENCE_CUSTODIAN: 'Evidence Custodian',
+  AUDITOR: 'Auditor',
+  VIEWER: 'Viewer',
+});
+
+export const ALL_ROLES = Object.values(ROLES);
+
+export const PERMISSIONS = Object.freeze({
+  // Case
+  CASE_CREATE: 'CASE_CREATE',
+  CASE_VIEW: 'CASE_VIEW',
+  CASE_EDIT: 'CASE_EDIT',
+  CASE_DELETE: 'CASE_DELETE',
+  // Evidence
+  EVIDENCE_UPLOAD: 'EVIDENCE_UPLOAD',
+  EVIDENCE_VIEW: 'EVIDENCE_VIEW',
+  EVIDENCE_DOWNLOAD: 'EVIDENCE_DOWNLOAD',
+  EVIDENCE_TRANSFER: 'EVIDENCE_TRANSFER',
+  EVIDENCE_VERIFY: 'EVIDENCE_VERIFY',
+  // Audit
+  AUDIT_VIEW: 'AUDIT_VIEW',
+  // Report
+  REPORT_CREATE: 'REPORT_CREATE',
+  REPORT_VIEW: 'REPORT_VIEW',
+  REPORT_EXPORT: 'REPORT_EXPORT',
+  // Admin
+  USER_CREATE: 'USER_CREATE',
+  USER_EDIT: 'USER_EDIT',
+  USER_DELETE: 'USER_DELETE',
+  ROLE_MANAGE: 'ROLE_MANAGE',
+});
+
+export const ALL_PERMISSIONS = Object.values(PERMISSIONS);
+
+// Default permission grants per role. Stored as the seed for the `roles`
+// collection; an Organization Admin can still customize a role's permissions
+// afterward (that's why `roles` is a DB collection and not a hardcoded map).
+export const DEFAULT_ROLE_PERMISSIONS = Object.freeze({
+  [ROLES.SUPER_ADMIN]: ALL_PERMISSIONS,
+  // Org Admin gets full org-level control, except platform-wide role management (reserved for Super Admin).
+  [ROLES.ORG_ADMIN]: ALL_PERMISSIONS.filter((p) => p !== PERMISSIONS.ROLE_MANAGE),
+  [ROLES.INVESTIGATOR]: [
+    PERMISSIONS.CASE_CREATE,
+    PERMISSIONS.CASE_VIEW,
+    PERMISSIONS.CASE_EDIT,
+    PERMISSIONS.EVIDENCE_UPLOAD,
+    PERMISSIONS.EVIDENCE_VIEW,
+    PERMISSIONS.EVIDENCE_DOWNLOAD,
+    PERMISSIONS.EVIDENCE_VERIFY,
+    PERMISSIONS.REPORT_CREATE,
+    PERMISSIONS.REPORT_VIEW,
+  ],
+  [ROLES.EVIDENCE_CUSTODIAN]: [
+    PERMISSIONS.CASE_VIEW,
+    PERMISSIONS.EVIDENCE_UPLOAD,
+    PERMISSIONS.EVIDENCE_VIEW,
+    PERMISSIONS.EVIDENCE_DOWNLOAD,
+    PERMISSIONS.EVIDENCE_TRANSFER,
+    PERMISSIONS.EVIDENCE_VERIFY,
+  ],
+  [ROLES.AUDITOR]: [
+    PERMISSIONS.CASE_VIEW,
+    PERMISSIONS.EVIDENCE_VIEW,
+    PERMISSIONS.AUDIT_VIEW,
+    PERMISSIONS.REPORT_VIEW,
+  ],
+  [ROLES.VIEWER]: [PERMISSIONS.CASE_VIEW, PERMISSIONS.EVIDENCE_VIEW, PERMISSIONS.REPORT_VIEW],
+});
+
+export const CASE_STATUS = Object.freeze({
+  OPEN: 'Open',
+  IN_PROGRESS: 'In Progress',
+  PENDING_REVIEW: 'Pending Review',
+  CLOSED: 'Closed',
+});
+export const ALL_CASE_STATUSES = Object.values(CASE_STATUS);
+
+export const CASE_PRIORITY = Object.freeze({
+  LOW: 'Low',
+  MEDIUM: 'Medium',
+  HIGH: 'High',
+  CRITICAL: 'Critical',
+});
+export const ALL_CASE_PRIORITIES = Object.values(CASE_PRIORITY);
+
+export const EVIDENCE_TYPE = Object.freeze({
+  IMAGE: 'Image',
+  VIDEO: 'Video',
+  AUDIO: 'Audio',
+  PDF: 'PDF',
+  DOCUMENT: 'Document',
+  ARCHIVE: 'Archive',
+  LOG: 'Log',
+  TEXT: 'Text',
+  DISK_IMAGE: 'Disk Image',
+  OTHER: 'Other',
+});
+export const ALL_EVIDENCE_TYPES = Object.values(EVIDENCE_TYPE);
+
+export const EVIDENCE_STATUS = Object.freeze({
+  ACTIVE: 'Active',
+  ARCHIVED: 'Archived',
+  RESTRICTED: 'Restricted',
+  QUARANTINED: 'Quarantined',
+});
+export const ALL_EVIDENCE_STATUSES = Object.values(EVIDENCE_STATUS);
+
+export const CUSTODY_ACTION = Object.freeze({
+  CREATED: 'CREATED',
+  UPLOADED: 'UPLOADED',
+  ASSIGNED: 'ASSIGNED',
+  ACCESSED: 'ACCESSED',
+  DOWNLOADED: 'DOWNLOADED',
+  TRANSFERRED: 'TRANSFERRED',
+  VERIFIED: 'VERIFIED',
+  VERIFICATION_FAILED: 'VERIFICATION_FAILED',
+  REPORTED: 'REPORTED',
+  ARCHIVED: 'ARCHIVED',
+});
+export const ALL_CUSTODY_ACTIONS = Object.values(CUSTODY_ACTION);
+
+export const AUDIT_ACTION = Object.freeze({
+  LOGIN: 'LOGIN',
+  LOGOUT: 'LOGOUT',
+  FAILED_LOGIN: 'FAILED_LOGIN',
+  CASE_CREATED: 'CASE_CREATED',
+  CASE_UPDATED: 'CASE_UPDATED',
+  CASE_DELETED: 'CASE_DELETED',
+  EVIDENCE_UPLOADED: 'EVIDENCE_UPLOADED',
+  EVIDENCE_VIEWED: 'EVIDENCE_VIEWED',
+  EVIDENCE_DOWNLOADED: 'EVIDENCE_DOWNLOADED',
+  EVIDENCE_TRANSFERRED: 'EVIDENCE_TRANSFERRED',
+  EVIDENCE_VERIFIED: 'EVIDENCE_VERIFIED',
+  EVIDENCE_VERIFICATION_FAILED: 'EVIDENCE_VERIFICATION_FAILED',
+  USER_CREATED: 'USER_CREATED',
+  USER_UPDATED: 'USER_UPDATED',
+  PERMISSION_CHANGED: 'PERMISSION_CHANGED',
+  REPORT_GENERATED: 'REPORT_GENERATED',
+  SECURITY_EVENT: 'SECURITY_EVENT',
+});
+export const ALL_AUDIT_ACTIONS = Object.values(AUDIT_ACTION);
+
+export const AUDIT_RESULT = Object.freeze({
+  SUCCESS: 'SUCCESS',
+  FAILURE: 'FAILURE',
+});
+
+export const SECURITY_EVENT_TYPE = Object.freeze({
+  FAILED_LOGIN: 'FAILED_LOGIN',
+  SUSPICIOUS_ACTIVITY: 'SUSPICIOUS_ACTIVITY',
+  UNAUTHORIZED_ACCESS: 'UNAUTHORIZED_ACCESS',
+  PERMISSION_CHANGE: 'PERMISSION_CHANGE',
+  FAILED_VERIFICATION: 'FAILED_VERIFICATION',
+  INTEGRITY_VIOLATION: 'INTEGRITY_VIOLATION',
+  ABNORMAL_ACCESS: 'ABNORMAL_ACCESS',
+});
+export const ALL_SECURITY_EVENT_TYPES = Object.values(SECURITY_EVENT_TYPE);
+
+export const SECURITY_EVENT_SEVERITY = Object.freeze({
+  LOW: 'Low',
+  MEDIUM: 'Medium',
+  HIGH: 'High',
+  CRITICAL: 'Critical',
+});
+export const ALL_SECURITY_EVENT_SEVERITIES = Object.values(SECURITY_EVENT_SEVERITY);
+
+export const VERIFICATION_STATUS = Object.freeze({
+  VERIFIED: 'VERIFIED',
+  FAILED: 'FAILED',
+  ERROR: 'ERROR',
+});
+export const ALL_VERIFICATION_STATUSES = Object.values(VERIFICATION_STATUS);
+
+export const NOTIFICATION_TYPE = Object.freeze({
+  EVIDENCE_ASSIGNED: 'EVIDENCE_ASSIGNED',
+  EVIDENCE_TRANSFERRED: 'EVIDENCE_TRANSFERRED',
+  VERIFICATION_COMPLETED: 'VERIFICATION_COMPLETED',
+  INTEGRITY_VIOLATION: 'INTEGRITY_VIOLATION',
+  CASE_ASSIGNED: 'CASE_ASSIGNED',
+  CASE_STATUS_CHANGE: 'CASE_STATUS_CHANGE',
+  REPORT_GENERATED: 'REPORT_GENERATED',
+  SECURITY_ALERT: 'SECURITY_ALERT',
+  PERMISSION_CHANGE: 'PERMISSION_CHANGE',
+});
+export const ALL_NOTIFICATION_TYPES = Object.values(NOTIFICATION_TYPE);
+
+export const REPORT_FORMAT = Object.freeze({
+  PDF: 'PDF',
+  CSV: 'CSV',
+  JSON: 'JSON',
+});
+export const ALL_REPORT_FORMATS = Object.values(REPORT_FORMAT);
+
+export const USER_STATUS = Object.freeze({
+  ACTIVE: 'Active',
+  INACTIVE: 'Inactive',
+  SUSPENDED: 'Suspended',
+});
+export const ALL_USER_STATUSES = Object.values(USER_STATUS);
