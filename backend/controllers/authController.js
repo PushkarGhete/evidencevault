@@ -7,13 +7,19 @@ function getContext(req) {
   return { ipAddress: req.ip, userAgent: req.headers['user-agent'] };
 }
 
-function setRefreshCookie(res, refreshToken) {
-  res.cookie('refreshToken', refreshToken, {
+function getRefreshCookieOptions() {
+  return {
     httpOnly: true,
     secure: env.isProduction,
-    sameSite: 'strict',
-    maxAge: parseDurationToMs(env.jwtRefreshExpiresIn),
+    sameSite: env.isProduction ? 'none' : 'strict',
     path: '/api/auth',
+  };
+}
+
+function setRefreshCookie(res, refreshToken) {
+  res.cookie('refreshToken', refreshToken, {
+    ...getRefreshCookieOptions(),
+    maxAge: parseDurationToMs(env.jwtRefreshExpiresIn),
   });
 }
 
@@ -38,7 +44,7 @@ export const refresh = asyncHandler(async (req, res) => {
 export const logout = asyncHandler(async (req, res) => {
   const token = req.cookies?.refreshToken;
   await authService.logoutUser(token, getContext(req));
-  res.clearCookie('refreshToken', { path: '/api/auth' });
+  res.clearCookie('refreshToken', getRefreshCookieOptions());
   res.json({ success: true, message: 'Logged out successfully' });
 });
 

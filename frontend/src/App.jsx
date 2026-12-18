@@ -1,4 +1,7 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
+import { Capacitor } from '@capacitor/core';
+import { App as CapacitorApp } from '@capacitor/app';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -22,10 +25,35 @@ import SecurityDashboard from './pages/security/SecurityDashboard';
 import SearchResults from './pages/search/SearchResults';
 import NotFound from './pages/NotFound';
 
+function MobileBackButtonHandler() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return undefined;
+
+    const listenerPromise = CapacitorApp.addListener('backButton', ({ canGoBack }) => {
+      const rootPaths = ['/', '/login', '/dashboard'];
+      if (canGoBack && !rootPaths.includes(location.pathname)) {
+        navigate(-1);
+      } else {
+        CapacitorApp.exitApp();
+      }
+    });
+
+    return () => {
+      listenerPromise.then((handle) => handle.remove());
+    };
+  }, [navigate, location.pathname]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <ToastProvider>
       <BrowserRouter>
+        <MobileBackButtonHandler />
         <AuthProvider>
           <Routes>
             <Route element={<PublicLayout />}>

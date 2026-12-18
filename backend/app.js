@@ -24,9 +24,21 @@ app.use(
   })
 );
 
+const allowedOrigins = [
+  ...env.frontendUrl.split(',').map((u) => u.trim()).filter(Boolean),
+  'https://localhost',
+  'http://localhost',
+  'capacitor://localhost',
+];
+
 app.use(
   cors({
-    origin: env.frontendUrl,
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
     credentials: true,
   })
 );
