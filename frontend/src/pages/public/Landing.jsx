@@ -52,27 +52,27 @@ function SystemStatus() {
 export default function Landing() {
   return (
     <div>
-      <section className="mx-auto max-w-7xl px-6 pt-20 pb-24 text-center">
-        <div className="mb-6 flex justify-center">
+      <section className="mx-auto max-w-7xl px-4 pt-12 pb-16 text-center sm:px-6 sm:pt-20 sm:pb-24">
+        <div className="mb-5 flex justify-center sm:mb-6">
           <SystemStatus />
         </div>
-        <h1 className="mx-auto max-w-3xl text-4xl sm:text-5xl font-semibold tracking-tight text-text-primary">
+        <h1 className="mx-auto max-w-3xl text-3xl font-semibold tracking-tight text-text-primary sm:text-5xl">
           Secure Digital Evidence Vault &amp; Chain of Custody
         </h1>
-        <p className="mx-auto mt-6 max-w-2xl text-lg text-text-secondary">
+        <p className="mx-auto mt-4 max-w-2xl text-base text-text-secondary sm:mt-6 sm:text-lg">
           An enterprise-grade platform for police departments, cyber crime units, legal firms, and corporate
           investigation teams to preserve, verify, and track digital evidence from intake to case closure.
         </p>
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:mt-10 sm:flex-row sm:items-center sm:gap-4">
           <Link
             to="/register"
-            className="inline-flex items-center gap-2 rounded-md bg-accent-500 px-6 py-3 text-sm font-semibold text-white hover:bg-accent-400 transition-colors"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-accent-500 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-accent-400 active:scale-[0.98]"
           >
             Get Started <ArrowRight className="h-4 w-4" />
           </Link>
           <a
             href="#how-it-works"
-            className="inline-flex items-center gap-2 rounded-md border border-surface-border px-6 py-3 text-sm font-semibold text-text-primary hover:border-cyan-400/60 transition-colors"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-surface-border px-6 py-3 text-sm font-semibold text-text-primary transition-all hover:border-cyan-400/60 active:scale-[0.98]"
           >
             See How It Works
           </a>
@@ -80,20 +80,20 @@ export default function Landing() {
       </section>
 
       <section className="border-t border-surface-border bg-surface-900/40">
-        <div className="mx-auto max-w-7xl px-6 py-16 grid gap-8 sm:grid-cols-3">
+        <div className="mx-auto grid max-w-7xl gap-4 px-4 py-12 sm:grid-cols-3 sm:gap-8 sm:px-6 sm:py-16">
           {VALUE_PROPS.map(({ icon: Icon, title, description }) => (
-            <div key={title} className="rounded-xl border border-surface-border bg-surface-900 p-6">
-              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-400/10">
+            <div key={title} className="rounded-xl border border-surface-border bg-surface-900 p-5 sm:p-6">
+              <div className="mb-3.5 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-400/10 sm:mb-4">
                 <Icon className="h-5 w-5 text-cyan-400" />
               </div>
               <h3 className="text-base font-semibold text-text-primary">{title}</h3>
-              <p className="mt-2 text-sm text-text-secondary">{description}</p>
+              <p className="mt-1.5 text-sm text-text-secondary sm:mt-2">{description}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section id="how-it-works" className="mx-auto max-w-7xl px-6 py-16 text-center scroll-mt-20">
+      <section id="how-it-works" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-12 text-center sm:px-6 sm:py-16">
         <ShieldCheck className="mx-auto h-8 w-8 text-cyan-400" />
         <h2 className="mt-4 text-2xl font-semibold text-text-primary">
           Evidence integrity, from upload to investigation report.

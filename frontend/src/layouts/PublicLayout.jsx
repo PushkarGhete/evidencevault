@@ -9,9 +9,9 @@ import { ShieldCheck } from 'lucide-react';
 // rather than shipping a nav full of dead links.
 export default function PublicLayout() {
   return (
-    <div className="min-h-screen flex flex-col bg-surface-950">
-      <header className="sticky top-0 z-40 border-b border-surface-border bg-surface-950/80 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+    <div className="flex min-h-[100dvh] flex-col bg-surface-950">
+      <header className="safe-top sticky top-0 z-40 border-b border-surface-border bg-surface-950/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 sm:py-4">
           <Link to="/" className="flex items-center gap-2 text-text-primary font-semibold tracking-tight">
             <ShieldCheck className="h-6 w-6 text-cyan-400" strokeWidth={2} />
             <span>EvidenceVault</span>
@@ -21,16 +21,16 @@ export default function PublicLayout() {
               How It Works
             </a>
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <Link
               to="/login"
-              className="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors"
+              className="rounded-lg px-3 py-2 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors active:scale-95"
             >
               Sign In
             </Link>
             <Link
               to="/register"
-              className="rounded-md bg-accent-500 px-4 py-2 text-sm font-medium text-white hover:bg-accent-400 transition-colors"
+              className="rounded-lg bg-accent-500 px-3.5 py-2 text-sm font-medium text-white hover:bg-accent-400 transition-all active:scale-95 sm:px-4"
             >
               Get Started
             </Link>
@@ -42,8 +42,8 @@ export default function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer className="border-t border-surface-border">
-        <div className="mx-auto max-w-7xl px-6 py-8 text-sm text-text-muted flex flex-col sm:flex-row items-center justify-between gap-2">
+      <footer className="safe-bottom border-t border-surface-border">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-6 text-center text-xs text-text-muted sm:flex-row sm:px-6 sm:py-8 sm:text-left sm:text-sm">
           <span>© {new Date().getFullYear()} EvidenceVault. All rights reserved.</span>
           <span>Secure Digital Evidence Management Platform</span>
         </div>

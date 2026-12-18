@@ -118,17 +118,17 @@ export default function CaseDetails() {
       <button
         type="button"
         onClick={() => navigate('/cases')}
-        className="mb-4 inline-flex items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary"
+        className="mb-3 inline-flex min-h-[36px] items-center gap-1.5 text-sm text-text-secondary hover:text-text-primary active:opacity-80 sm:mb-4"
       >
         <ArrowLeft className="h-4 w-4" /> Back to Cases
       </button>
 
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+      <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
         <div className="flex items-start gap-3">
-          <Briefcase className="mt-1 h-7 w-7 text-cyan-400" />
-          <div>
+          <Briefcase className="mt-1 h-6 w-6 shrink-0 text-cyan-400 sm:h-7 sm:w-7" />
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-xl font-semibold text-text-primary">{caseItem.title}</h1>
+              <h1 className="text-lg font-semibold text-text-primary sm:text-xl">{caseItem.title}</h1>
               <span
                 className={`rounded border px-2 py-0.5 text-xs font-medium ${CASE_PRIORITY_BADGE_CLASSES[caseItem.priority] ?? ''}`}
               >
@@ -140,7 +140,7 @@ export default function CaseDetails() {
                 {caseItem.status}
               </span>
             </div>
-            <p className="font-hash mt-1 text-sm text-text-muted">
+            <p className="font-hash mt-1 text-xs text-text-muted sm:text-sm">
               {caseItem.caseId} · {caseItem.caseType}
             </p>
           </div>
@@ -151,7 +151,7 @@ export default function CaseDetails() {
             <button
               type="button"
               onClick={() => setShowEditModal(true)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-surface-border px-3 py-1.5 text-sm text-text-secondary hover:border-cyan-400/60 hover:text-cyan-400"
+              className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-surface-border px-3 py-1.5 text-sm text-text-secondary transition-all hover:border-cyan-400/60 hover:text-cyan-400 active:scale-95 sm:flex-initial"
             >
               <Pencil className="h-3.5 w-3.5" /> Edit
             </button>
@@ -160,7 +160,7 @@ export default function CaseDetails() {
             <button
               type="button"
               onClick={() => setShowDeleteConfirm(true)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-surface-border px-3 py-1.5 text-sm text-text-secondary hover:border-danger-400/60 hover:text-danger-400"
+              className="inline-flex min-h-[38px] flex-1 items-center justify-center gap-1.5 rounded-lg border border-surface-border px-3 py-1.5 text-sm text-text-secondary transition-all hover:border-danger-400/60 hover:text-danger-400 active:scale-95 sm:flex-initial"
             >
               <Trash2 className="h-3.5 w-3.5" /> Delete
             </button>
@@ -168,7 +168,7 @@ export default function CaseDetails() {
         </div>
       </div>
 
-      <div className="mb-6 flex gap-1 overflow-x-auto border-b border-surface-border">
+      <div className="no-scrollbar -mx-3.5 mb-5 flex gap-1 overflow-x-auto border-b border-surface-border px-3.5 sm:mx-0 sm:mb-6 sm:px-0">
         {TABS.map((tab) => (
           <button
             key={tab.id}

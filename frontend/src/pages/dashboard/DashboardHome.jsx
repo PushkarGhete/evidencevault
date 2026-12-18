@@ -19,23 +19,23 @@ export default function DashboardHome() {
 
   return (
     <div>
-      <div className="mb-6 flex items-center gap-3">
-        <LayoutDashboard className="h-7 w-7 text-cyan-400" />
-        <div>
-          <h1 className="text-xl font-semibold text-text-primary">Welcome back, {user?.name}</h1>
-          <p className="text-sm text-text-secondary">
+      <div className="mb-4 flex items-center gap-3 sm:mb-6">
+        <LayoutDashboard className="h-6 w-6 shrink-0 text-cyan-400 sm:h-7 sm:w-7" />
+        <div className="min-w-0">
+          <h1 className="truncate text-lg font-semibold text-text-primary sm:text-xl">Welcome back, {user?.name}</h1>
+          <p className="text-xs text-text-secondary sm:text-sm">
             Signed in as <span className="font-medium text-text-primary">{user?.role}</span>
           </p>
         </div>
       </div>
 
-      <div className="mb-6 flex gap-1 overflow-x-auto border-b border-surface-border">
+      <div className="no-scrollbar -mx-3.5 mb-5 flex gap-1 overflow-x-auto border-b border-surface-border px-3.5 sm:mx-0 sm:mb-6 sm:px-0">
         {TABS.map((tab) => (
           <button
             key={tab.id}
             type="button"
             onClick={() => setActiveTab(tab.id)}
-            className={`whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-medium transition-colors ${
+            className={`whitespace-nowrap border-b-2 px-3.5 py-2.5 text-sm font-medium transition-colors active:opacity-80 sm:px-4 ${
               activeTab === tab.id
                 ? 'border-cyan-400 text-cyan-400'
                 : 'border-transparent text-text-secondary hover:text-text-primary'

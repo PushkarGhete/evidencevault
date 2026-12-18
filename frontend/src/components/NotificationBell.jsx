@@ -96,7 +96,7 @@ export default function NotificationBell() {
       <button
         type="button"
         onClick={openPanel}
-        className="relative flex h-9 w-9 items-center justify-center rounded-md border border-surface-border text-text-secondary hover:border-cyan-400/60 hover:text-cyan-400"
+        className="relative flex h-10 w-10 items-center justify-center rounded-lg border border-surface-border text-text-secondary transition-all hover:border-cyan-400/60 hover:text-cyan-400 active:scale-95"
         aria-label="Notifications"
       >
         <Bell className="h-4 w-4" />
@@ -108,9 +108,9 @@ export default function NotificationBell() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-80 rounded-md border border-surface-border bg-surface-900 shadow-xl">
-          <div className="flex items-center justify-between border-b border-surface-border px-3 py-2">
-            <p className="text-sm font-medium text-text-primary">Notifications</p>
+        <div className="animate-fade-in fixed inset-x-3 top-16 z-50 rounded-xl border border-surface-border bg-surface-900 shadow-2xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80">
+          <div className="flex items-center justify-between border-b border-surface-border px-3.5 py-2.5">
+            <p className="text-sm font-semibold text-text-primary">Notifications</p>
             {unreadCount > 0 && (
               <button
                 type="button"

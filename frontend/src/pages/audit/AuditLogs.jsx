@@ -67,12 +67,12 @@ export default function AuditLogs() {
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <ScrollText className="h-7 w-7 text-cyan-400" />
+          <ScrollText className="h-6 w-6 shrink-0 text-cyan-400 sm:h-7 sm:w-7" />
           <div>
-            <h1 className="text-xl font-semibold text-text-primary">Audit Logs</h1>
-            <p className="text-sm text-text-secondary">
+            <h1 className="text-lg font-semibold text-text-primary sm:text-xl">Audit Logs</h1>
+            <p className="text-xs text-text-secondary sm:text-sm">
               Hash-linked, tamper-evident system activity trail. {pagination.total} entries recorded.
             </p>
           </div>
@@ -81,7 +81,7 @@ export default function AuditLogs() {
           type="button"
           onClick={handleVerifyChain}
           disabled={isCheckingChain}
-          className="inline-flex items-center gap-2 rounded-md border border-surface-border px-4 py-2 text-sm font-medium text-text-secondary transition-colors hover:border-cyan-400/60 hover:text-cyan-400 disabled:opacity-60"
+          className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-surface-border px-4 py-2 text-sm font-medium text-text-secondary transition-all hover:border-cyan-400/60 hover:text-cyan-400 active:scale-[0.98] disabled:opacity-60 sm:w-auto"
         >
           {isCheckingChain ? <Loader2 className="h-4 w-4 animate-spin" /> : <ShieldCheck className="h-4 w-4" />}
           Verify Chain Integrity
@@ -122,11 +122,11 @@ export default function AuditLogs() {
         </div>
       )}
 
-      <div className="mb-4 flex flex-wrap gap-3">
+      <div className="mb-4 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
         <select
           value={filters.action}
           onChange={(e) => setFilters((f) => ({ ...f, action: e.target.value }))}
-          className={`${inputClasses} w-auto`}
+          className={`${inputClasses} col-span-2 sm:w-auto`}
         >
           <option value="">All actions</option>
           {ALL_AUDIT_ACTIONS.map((action) => (
@@ -138,7 +138,7 @@ export default function AuditLogs() {
         <select
           value={filters.resourceType}
           onChange={(e) => setFilters((f) => ({ ...f, resourceType: e.target.value }))}
-          className={`${inputClasses} w-auto`}
+          className={`${inputClasses} sm:w-auto`}
         >
           <option value="">All resource types</option>
           {RESOURCE_TYPES.map((type) => (
@@ -150,7 +150,7 @@ export default function AuditLogs() {
         <select
           value={filters.result}
           onChange={(e) => setFilters((f) => ({ ...f, result: e.target.value }))}
-          className={`${inputClasses} w-auto`}
+          className={`${inputClasses} sm:w-auto`}
         >
           <option value="">All results</option>
           <option value={AUDIT_RESULT.SUCCESS}>Success</option>
@@ -160,25 +160,79 @@ export default function AuditLogs() {
           type="date"
           value={filters.dateFrom}
           onChange={(e) => setFilters((f) => ({ ...f, dateFrom: e.target.value }))}
-          className={`${inputClasses} w-auto`}
+          className={`${inputClasses} sm:w-auto`}
           title="From date"
         />
         <input
           type="date"
           value={filters.dateTo}
           onChange={(e) => setFilters((f) => ({ ...f, dateTo: e.target.value }))}
-          className={`${inputClasses} w-auto`}
+          className={`${inputClasses} sm:w-auto`}
           title="To date"
         />
       </div>
 
       {error && (
-        <div className="mb-4 rounded-md border border-danger-500/40 bg-danger-500/10 px-3 py-2 text-sm text-danger-400">
+        <div className="mb-4 rounded-lg border border-danger-500/40 bg-danger-500/10 px-3 py-2 text-sm text-danger-400">
           {error}
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-xl border border-surface-border bg-surface-900">
+      {/* Mobile audit log cards */}
+      <div className="flex flex-col gap-2.5 md:hidden">
+        {isLoading ? (
+          <div className="flex justify-center rounded-xl border border-surface-border bg-surface-900 py-12">
+            <Loader2 className="h-5 w-5 animate-spin text-cyan-400" />
+          </div>
+        ) : logs.length === 0 ? (
+          <div className="rounded-xl border border-surface-border bg-surface-900 px-4 py-10 text-center text-sm text-text-muted">
+            No audit log entries match the current filters.
+          </div>
+        ) : (
+          logs.map((log) => {
+            const isExpanded = expandedId === log.id;
+            return (
+              <div key={log.id} className="overflow-hidden rounded-xl border border-surface-border bg-surface-900">
+                <button
+                  type="button"
+                  onClick={() => setExpandedId(isExpanded ? null : log.id)}
+                  className="flex w-full flex-col gap-2 p-3.5 text-left active:bg-surface-800/60"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="font-hash break-all text-xs font-medium text-text-primary">{log.action}</span>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <span
+                        className={`rounded border px-2 py-0.5 text-[11px] font-medium ${AUDIT_RESULT_BADGE_CLASSES[log.result] ?? ''}`}
+                      >
+                        {log.result}
+                      </span>
+                      {isExpanded ? <ChevronUp className="h-4 w-4 text-text-muted" /> : <ChevronDown className="h-4 w-4 text-text-muted" />}
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 text-xs text-text-muted">
+                    <span className="truncate">{log.user ? log.user.name : 'System'}</span>
+                    <span className="shrink-0">{new Date(log.timestamp).toLocaleString()}</span>
+                  </div>
+                </button>
+                {isExpanded && (
+                  <div className="border-t border-surface-border/70 bg-surface-800/30 p-3.5 text-xs">
+                    <p className="mb-1 font-semibold uppercase tracking-wide text-text-muted">Metadata</p>
+                    <pre className="overflow-x-auto rounded-lg bg-surface-950 p-2.5 font-hash text-[11px] text-text-secondary">
+                      {JSON.stringify(log.metadata, null, 2) || 'null'}
+                    </pre>
+                    <p className="mt-2.5 font-hash break-all text-[11px] text-text-muted">
+                      Hash: <span className="text-text-secondary">{log.currentHash}</span>
+                    </p>
+                  </div>
+                )}
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Desktop table */}
+      <div className="hidden overflow-x-auto rounded-xl border border-surface-border bg-surface-900 md:block">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-surface-border text-left text-xs uppercase tracking-wide text-text-muted">

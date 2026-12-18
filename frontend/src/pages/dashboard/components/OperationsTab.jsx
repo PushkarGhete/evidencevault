@@ -43,19 +43,19 @@ export default function OperationsTab() {
 
   return (
     <div>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <KpiCard icon={Briefcase} label="Total Cases" value={data.totalCases} />
         <KpiCard icon={FolderOpen} label="Active Cases" value={data.activeCases} tone="warning" />
         <KpiCard icon={FolderCheck} label="Closed Cases" value={data.closedCases} tone="success" />
         <KpiCard icon={FileText} label="Total Evidence" value={data.totalEvidence} />
         <KpiCard icon={ShieldQuestion} label="Pending Verification" value={data.pendingVerification} tone="warning" />
         {data.unresolvedSecurityAlerts !== null && (
-          <KpiCard icon={ShieldAlert} label="Unresolved Security Alerts" value={data.unresolvedSecurityAlerts} tone="danger" />
+          <KpiCard icon={ShieldAlert} label="Unresolved Alerts" value={data.unresolvedSecurityAlerts} tone="danger" />
         )}
         {data.activeUsers !== null && <KpiCard icon={Users} label="Active Users" value={data.activeUsers} />}
       </div>
 
-      <div className="mt-6 rounded-xl border border-surface-border bg-surface-900 p-5">
+      <div className="mt-5 rounded-xl border border-surface-border bg-surface-900 p-4 sm:mt-6 sm:p-5">
         <div className="mb-4 flex items-center gap-2">
           <History className="h-5 w-5 text-cyan-400" />
           <h3 className="text-sm font-semibold text-text-primary">Recent Activity</h3>

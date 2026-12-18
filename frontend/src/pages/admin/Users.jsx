@@ -101,28 +101,28 @@ export default function Users() {
 
   return (
     <div>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div className="mb-5 flex flex-col gap-3 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <UsersIcon className="h-7 w-7 text-cyan-400" />
+          <UsersIcon className="h-6 w-6 shrink-0 text-cyan-400 sm:h-7 sm:w-7" />
           <div>
-            <h1 className="text-xl font-semibold text-text-primary">Users</h1>
-            <p className="text-sm text-text-secondary">Manage accounts, roles, and per-user permission overrides.</p>
+            <h1 className="text-lg font-semibold text-text-primary sm:text-xl">Users</h1>
+            <p className="text-xs text-text-secondary sm:text-sm">Manage accounts, roles, and per-user permission overrides.</p>
           </div>
         </div>
         {canCreate && (
           <button
             type="button"
             onClick={() => setShowCreateModal(true)}
-            className="inline-flex items-center gap-2 rounded-md bg-accent-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-400"
+            className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-accent-500 px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-accent-400 active:scale-[0.98] sm:w-auto"
           >
             <UserPlus className="h-4 w-4" /> Create User
           </button>
         )}
       </div>
 
-      <div className="mb-4 flex flex-wrap gap-3">
-        <div className="relative min-w-[220px] flex-1">
-          <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-text-muted" />
+      <div className="mb-4 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
+        <div className="relative col-span-2 sm:min-w-[220px] sm:flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted" />
           <input
             type="text"
             placeholder="Search by name or email…"
@@ -134,7 +134,7 @@ export default function Users() {
         <select
           value={filters.role}
           onChange={(e) => setFilters((f) => ({ ...f, role: e.target.value }))}
-          className={`${inputClasses} w-auto`}
+          className={`${inputClasses} sm:w-auto`}
         >
           <option value="">All roles</option>
           {ALL_ROLES.map((role) => (
@@ -146,7 +146,7 @@ export default function Users() {
         <select
           value={filters.status}
           onChange={(e) => setFilters((f) => ({ ...f, status: e.target.value }))}
-          className={`${inputClasses} w-auto`}
+          className={`${inputClasses} sm:w-auto`}
         >
           <option value="">All statuses</option>
           {ALL_USER_STATUSES.map((status) => (
@@ -158,12 +158,108 @@ export default function Users() {
       </div>
 
       {error && (
-        <div className="mb-4 rounded-md border border-danger-500/40 bg-danger-500/10 px-3 py-2 text-sm text-danger-400">
+        <div className="mb-4 rounded-lg border border-danger-500/40 bg-danger-500/10 px-3 py-2 text-sm text-danger-400">
           {error}
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-xl border border-surface-border bg-surface-900">
+      {/* Mobile user cards */}
+      <div className="flex flex-col gap-3 md:hidden">
+        {isLoading ? (
+          <div className="flex justify-center rounded-xl border border-surface-border bg-surface-900 py-12">
+            <Loader2 className="h-5 w-5 animate-spin text-cyan-400" />
+          </div>
+        ) : users.length === 0 ? (
+          <div className="rounded-xl border border-surface-border bg-surface-900 px-4 py-10 text-center text-sm text-text-muted">
+            No users match the current filters.
+          </div>
+        ) : (
+          users.map((u) => {
+            const isSelf = u.id === currentUser?.id;
+            const rowBusy = pendingRowAction === u.id;
+            return (
+              <div key={u.id} className="rounded-xl border border-surface-border bg-surface-900 p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="truncate font-semibold text-text-primary">
+                      {u.name} {isSelf && <span className="text-xs font-normal text-text-muted">(you)</span>}
+                    </p>
+                    <p className="truncate text-xs text-text-muted">{u.email}</p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    {canEdit && !isSelf && (
+                      <button
+                        type="button"
+                        onClick={() => setPermissionsTarget(u)}
+                        title="Edit permission overrides"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-surface-border text-text-secondary hover:border-cyan-400/60 hover:text-cyan-400 active:scale-95"
+                      >
+                        <ShieldCheck className="h-4 w-4" />
+                      </button>
+                    )}
+                    {canDelete && !isSelf && (
+                      <button
+                        type="button"
+                        onClick={() => setDeleteTarget(u)}
+                        title="Delete user"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-surface-border text-text-secondary hover:border-danger-400/60 hover:text-danger-400 active:scale-95"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  {canEdit && !isSelf ? (
+                    <select
+                      value={u.role}
+                      disabled={rowBusy}
+                      onChange={(e) => handleRoleChange(u, e.target.value)}
+                      className={`w-full rounded-lg border px-2.5 py-2 text-xs font-medium ${ROLE_BADGE_CLASSES[u.role] ?? 'border-surface-border bg-surface-800 text-text-secondary'}`}
+                    >
+                      {ALL_ROLES.map((role) => (
+                        <option key={role} value={role} className="bg-surface-900 text-text-primary">
+                          {role}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <span
+                      className={`inline-flex items-center justify-center rounded-lg border px-2.5 py-1.5 text-xs font-medium ${ROLE_BADGE_CLASSES[u.role] ?? 'border-surface-border text-text-secondary'}`}
+                    >
+                      {u.role}
+                    </span>
+                  )}
+
+                  {canEdit && !isSelf ? (
+                    <select
+                      value={u.status}
+                      disabled={rowBusy}
+                      onChange={(e) => handleStatusChange(u, e.target.value)}
+                      className={`w-full rounded-lg border px-2.5 py-2 text-xs font-medium ${STATUS_BADGE_CLASSES[u.status] ?? 'border-surface-border bg-surface-800 text-text-secondary'}`}
+                    >
+                      {ALL_USER_STATUSES.map((status) => (
+                        <option key={status} value={status} className="bg-surface-900 text-text-primary">
+                          {status}
+                        </option>
+                      ))}
+                    </select>
+                  ) : (
+                    <span
+                      className={`inline-flex items-center justify-center rounded-lg border px-2.5 py-1.5 text-xs font-medium ${STATUS_BADGE_CLASSES[u.status] ?? 'border-surface-border text-text-secondary'}`}
+                    >
+                      {u.status}
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Desktop table */}
+      <div className="hidden overflow-x-auto rounded-xl border border-surface-border bg-surface-900 md:block">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b border-surface-border text-left text-xs uppercase tracking-wide text-text-muted">

@@ -147,15 +147,15 @@ export default function SecurityDashboard() {
       ) : (
         dashboard && (
           <>
-            <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mb-5 grid grid-cols-2 gap-3 sm:mb-6 sm:gap-4 lg:grid-cols-4">
               <KpiCard icon={ShieldAlert} label="Total Events" value={dashboard.totalEvents} />
               <KpiCard icon={AlertTriangle} label="Unresolved" value={dashboard.unresolvedEvents} tone="warning" />
-              <KpiCard icon={ShieldAlert} label="Critical Unresolved" value={dashboard.criticalUnresolved} tone="danger" />
-              <KpiCard icon={Lock} label="Failed Logins (24h)" value={dashboard.failedLoginsLast24h} tone="warning" />
+              <KpiCard icon={ShieldAlert} label="Critical" value={dashboard.criticalUnresolved} tone="danger" />
+              <KpiCard icon={Lock} label="Failed Logins" value={dashboard.failedLoginsLast24h} tone="warning" />
             </div>
 
             <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
-              <div className="rounded-xl border border-surface-border bg-surface-900 p-5">
+              <div className="rounded-xl border border-surface-border bg-surface-900 p-4 sm:p-5">
                 <p className="mb-4 text-sm font-semibold text-text-primary">Events — Last 7 Days</p>
                 <ResponsiveContainer width="100%" height={220}>
                   <BarChart data={dashboard.trend}>
